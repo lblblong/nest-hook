@@ -1,0 +1,33 @@
+{
+  "name": "nest-hook",
+  "author": "lblblong",
+  "version": "0.0.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lblblong/nest-hook.git"
+  },
+  "license": "MIT",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.cts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "prepublishOnly": "tsdown",
+    "test": "ts-node --project ./tsconfig.test.json"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "tsdown": "^0.16.6"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9"
+  }
+}
