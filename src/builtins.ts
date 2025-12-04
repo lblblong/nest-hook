@@ -48,7 +48,10 @@ export function useService<T>(service: Type<T> | string | symbol): T {
 
 export function useClientIP() {
   const req = requestHook.useRequired() // 获取 BaseRequest
-  
+  return getClientIP(req)
+}
+
+export function getClientIP(req: BaseRequest): string {
   // 优先读取 x-forwarded-for
   const xForwardedFor = req.headers['x-forwarded-for']
   if (xForwardedFor) {
@@ -58,7 +61,7 @@ export function useClientIP() {
 
   // 各种兼容写法
   return (
-    req.headers['x-real-ip'] ||
+    (req.headers['x-real-ip'] as string | undefined) ||
     req.ip || 
     req.ips?.[0] ||
     req.socket?.remoteAddress || 
