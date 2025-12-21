@@ -1,5 +1,4 @@
 export * from './builtins'
-export * from './core'; // 暴露 core 以便高级用户可能需要直接访问 store
+export { setGlobalApp, getGlobalApp, getStore, hookStorage } from './core' // 暴露全局应用注册和 Store 接口
 export * from './factory'
 export * from './module'
-

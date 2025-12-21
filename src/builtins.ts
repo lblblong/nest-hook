@@ -2,6 +2,7 @@ import { Type } from '@nestjs/common'
 import { ModuleRef } from '@nestjs/core'
 import { createHook } from './factory'
 import { MODULEREF_KEY, REQUEST_KEY, RESPONSE_KEY } from './keys'
+import { getStore, getGlobalApp } from './core'
 
 // “万能”Request 接口
 // 包含了 Express 和 Fastify 共有的常用属性，以及一个开放的索引签名
@@ -42,8 +43,27 @@ export function useHeader(header: string): string | string[] | undefined {
 }
 
 export function useService<T>(service: Type<T> | string | symbol): T {
-  const moduleRef = useModuleRef()
-  return moduleRef.get(service, { strict: false })
+  const store = getStore()
+
+  // 1. 尝试从请求上下文 (ALS) 获取 moduleRef
+  if (store) {
+    const moduleRef = store.get(MODULEREF_KEY)
+    if (moduleRef) {
+      return moduleRef.get(service, { strict: false })
+    }
+  }
+
+  // 2. 如果不在请求上下文，尝试从全局 app 获取
+  const app = getGlobalApp()
+  if (app) {
+    return app.get(service, { strict: false })
+  }
+
+  // 3. 两者都取不到则报错
+  throw new Error(
+    `Cannot get service "${String(service)}". ` +
+    `Ensure you are either within a Request Context or have called setGlobalApp(app).`
+  )
 }
 
 export function useClientIP() {
